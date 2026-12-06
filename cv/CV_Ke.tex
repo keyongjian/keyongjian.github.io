@@ -53,7 +53,6 @@
 
 % UTS Design System colours, shared with the website (--accent in style.css)
 \definecolor{accent}{HTML}{0F4BEB}   % UTS Blue: section and subsection labels
-\definecolor{rulegrey}{HTML}{C8C8C8} % UTS rule grey: hairline under each section
 
 % what is your name?
 \newcommand{\myname}{Yongjian Ke}
@@ -66,7 +65,7 @@
 
 % set section heading fonts and before/after spacing
 \SetTracking{encoding=*, family=\sfdefault}{30} % increase heading font tracking
-\titleformat{\section}{\color{accent}\lsstyle\sffamily\small\bfseries\uppercase}{}{}{}[{\vspace{2pt}\color{rulegrey}\titlerule[0.5pt]}]
+\titleformat{\section}{\color{accent}\lsstyle\sffamily\small\bfseries\uppercase}{}{}{}{}
 \titlespacing{\section}{0pt}{30pt plus 4pt minus 4pt}{8pt plus 2pt minus 2pt}
 
 % set subsection heading fonts and before/after spacing
