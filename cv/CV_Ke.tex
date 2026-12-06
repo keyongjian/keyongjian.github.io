@@ -34,7 +34,7 @@
 \usepackage{tgheros} % document's sans serif font
 
 % load babel, csquotes, and microtype in order
-\usepackage[british]{babel} % auto-regionalize hyphens, quote marks, etc
+\usepackage[australian]{babel} % Australian English: hyphens, quote marks, dates
 \usepackage[strict,autostyle]{csquotes} % smart and nestable quote marks
 \usepackage[babel=true]{microtype} % enable micro-typographic adjustments
 
@@ -51,8 +51,9 @@
 % load hyperref last for compatibility
 \usepackage{hyperref} % enable hyperlinks and pdf metadata
 
-% accent colour shared with the website (--accent in style.css)
-\definecolor{accent}{HTML}{1E3A5F}
+% UTS Design System colours, shared with the website (--accent in style.css)
+\definecolor{accent}{HTML}{0F4BEB}   % UTS Blue: section and subsection labels
+\definecolor{rulegrey}{HTML}{C8C8C8} % UTS rule grey: hairline under each section
 
 % what is your name?
 \newcommand{\myname}{Yongjian Ke}
@@ -61,11 +62,11 @@
 \newcommand{\listtabwidth}{1.8cm}
 
 % define font to use as document's title
-\newcommand{\namefont}[1]{{\normalfont\bfseries\Huge\color{accent}{#1}}}
+\newcommand{\namefont}[1]{{\normalfont\bfseries\Huge\color{black}{#1}}}
 
 % set section heading fonts and before/after spacing
 \SetTracking{encoding=*, family=\sfdefault}{30} % increase heading font tracking
-\titleformat{\section}{\color{accent}\lsstyle\sffamily\small\bfseries\uppercase}{}{}{}{}
+\titleformat{\section}{\color{accent}\lsstyle\sffamily\small\bfseries\uppercase}{}{}{}[{\vspace{2pt}\color{rulegrey}\titlerule[0.5pt]}]
 \titlespacing{\section}{0pt}{30pt plus 4pt minus 4pt}{8pt plus 2pt minus 2pt}
 
 % set subsection heading fonts and before/after spacing

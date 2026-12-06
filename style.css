@@ -1,29 +1,32 @@
 /* ============================================================
    Yongjian Ke — global stylesheet
    Single centred column with a top bar, one file for every page.
+   Colours, type and shapes follow the UTS Design System: UTS Blue as
+   the one accent, Arial, square edges, grey hairlines.
    ============================================================ */
 
 :root{
-  --bg:#fafafa;
-  --text:#18181b;
-  --muted:#71717a;
-  --faint:#a1a1aa;
-  --line:#e4e4e7;
-  --chip:#f0f0f1;
-  --chip-hover:#e4e4e7;
-  --accent:#1e3a5f;
-  --accent-soft:#3d7b9e;
-  --btn-text:#fafafa;
+  --bg:#ffffff;          /* UTS white */
+  --heading:#000000;     /* UTS black */
+  --text:#323232;        /* UTS dark grey */
+  --muted:#595959;
+  --faint:#707070;       /* passes 4.5:1 on white */
+  --line:#c8c8c8;        /* UTS rule grey */
+  --chip:#ebebeb;        /* UTS light grey */
+  --chip-hover:#dcdcdc;
+  --accent:#0f4beb;      /* UTS Blue */
+  --accent-soft:#0f4beb;
+  --btn-text:#ffffff;
 
-  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --font-sans:Arial,Helvetica,sans-serif;
   --col:620px;
 }
 
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#111113; --text:#ededef; --muted:#a1a1aa; --faint:#71717a;
-    --line:#27272a; --chip:#1c1c1f; --chip-hover:#27272a;
-    --accent:#9cc0e4; --accent-soft:#9cc0e4; --btn-text:#111113;
+    --bg:#141414; --heading:#ffffff; --text:#ebebeb; --muted:#b2b2b2; --faint:#949494;
+    --line:#323232; --chip:#262626; --chip-hover:#323232;
+    --accent:#8aa8ff; --accent-soft:#8aa8ff; --btn-text:#000000;
   }
 }
 
@@ -49,10 +52,10 @@ body{
 }
 
 a{color:inherit; text-decoration:none; overflow-wrap:break-word}
-a:focus-visible{outline:2px solid var(--accent-soft); outline-offset:3px; border-radius:2px}
+a:focus-visible{outline:2px solid var(--accent-soft); outline-offset:3px}
 ul{list-style:none}
 :target{scroll-margin-top:24px}
-::selection{background:rgba(61,123,158,.2)}
+::selection{background:rgba(15,75,235,.18)}
 
 /* ---------- top bar ---------- */
 
@@ -75,43 +78,44 @@ ul{list-style:none}
 .back{font-size:14px; color:var(--muted); display:inline-block; margin-bottom:32px}
 .back:hover{color:var(--accent)}
 
-h1{font-size:24px; font-weight:600; letter-spacing:-.01em; line-height:1.35; margin-bottom:12px; color:var(--accent)}
+h1{font-size:24px; font-weight:700; letter-spacing:-.01em; line-height:1.35; margin-bottom:12px; color:var(--heading)}
 .page-meta{font-size:13px; color:var(--faint); margin-bottom:40px}
 .intro{color:var(--muted)}
 
 /* ---------- sections ---------- */
 
 .section{margin-top:72px}
-.section h2{font-size:17px; font-weight:600; letter-spacing:-.01em; margin-bottom:20px}
+.section h2{font-size:17px; font-weight:700; letter-spacing:-.01em; margin-bottom:20px; color:var(--heading)}
 .section > p{margin-bottom:16px}
 .section > ul:not([class]){list-style:disc; padding-left:20px}
 .section > ul:not([class]) li{margin-bottom:8px}
 .section > ul:not([class]) a, .section > p a:not([class]){color:var(--accent)}
 
-.label, .section h2.label{font-size:12px; font-weight:500; color:var(--muted); margin-bottom:20px}
+/* Section labels as on the UTS slides: small, bold, uppercase, tracked, UTS Blue. */
+.label, .section h2.label{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); margin-bottom:20px}
 
 /* ---------- links ---------- */
 
-.view-more, .more{display:inline-block; margin-top:22px; font-size:14px; font-weight:500; color:var(--accent)}
+.view-more, .more{display:inline-block; margin-top:22px; font-size:14px; font-weight:700; color:var(--accent)}
 .view-more:hover, .more:hover{text-decoration:underline; text-underline-offset:3px}
 
 /* ---------- chips: profiles and topic jump links ---------- */
 
 .chips, .topic-nav{display:flex; gap:8px; flex-wrap:wrap; margin-top:20px}
-.chips a, .topic-nav a{font-size:13px; color:var(--muted); background:var(--chip); padding:5px 10px; border-radius:6px}
+.chips a, .topic-nav a{font-size:13px; color:var(--muted); background:var(--chip); padding:5px 10px}
 .chips a:hover, .topic-nav a:hover{color:var(--accent); background:var(--chip-hover)}
 
 /* ---------- title + description lists (cards, briefs, talks) ---------- */
 
 .card-grid{display:block}
 .card + .card{margin-top:22px}
-.card h3{font-size:15px; font-weight:500}
+.card h3{font-size:15px; font-weight:700; color:var(--heading)}
 .card p{color:var(--muted); font-size:14px; margin-top:2px}
 .card p a{color:var(--accent)}
 .card p a:hover{text-decoration:underline; text-underline-offset:3px}
 
 .entry-list-detailed .entry + .entry{margin-top:22px}
-.entry-title{font-weight:500}
+.entry-title{font-weight:700; color:var(--heading)}
 .entry-summary{color:var(--muted); font-size:14px; margin-top:2px}
 .entry-summary + .entry-summary{margin-top:0}
 .entry-list .entry-summary a{font-weight:400; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
@@ -127,7 +131,8 @@ h1{font-size:24px; font-weight:600; letter-spacing:-.01em; line-height:1.35; mar
   padding:10px 0; border-bottom:1px solid var(--line); font-size:14px;
 }
 .entry-list:not(.entry-list-detailed) li:first-child{border-top:1px solid var(--line)}
-.entry-list a{font-weight:500}
+/* Arial has no medium weight, so linked rows are marked by UTS Blue rather than bold. */
+.entry-list a{color:var(--accent)}
 .entry-list:not(.entry-list-detailed) a:hover{color:var(--accent); text-decoration:underline; text-underline-offset:3px}
 .entry-date{color:var(--faint); font-variant-numeric:tabular-nums; white-space:nowrap}
 /* Each dated row reads as a single line; the wording is kept short enough to
@@ -137,20 +142,20 @@ h1{font-size:24px; font-weight:600; letter-spacing:-.01em; line-height:1.35; mar
 /* ---------- publications ---------- */
 
 .publication + .publication{margin-top:22px}
-.publication-title{font-weight:500}
+.publication-title{font-weight:700; color:var(--heading)}
 .publication-title a:hover{color:var(--accent); text-decoration:underline; text-underline-offset:3px}
 .publication-authors{color:var(--muted); font-size:14px; margin-top:2px}
 .publication-journal{color:var(--faint); font-size:13px}
 
-.tag{font-size:11px; color:var(--muted); background:var(--chip); padding:1px 6px; border-radius:4px; margin-left:6px; white-space:nowrap}
+.tag{font-size:11px; color:var(--muted); background:var(--chip); padding:1px 6px; margin-left:6px; white-space:nowrap}
 
 /* ---------- article prose (briefs, Now pages) ---------- */
 
 article{font-size:16px; line-height:1.75}
 article p, article ul, article ol, article blockquote{margin-bottom:20px}
-article h2{font-size:17px; font-weight:600; letter-spacing:-.01em; margin:48px 0 12px}
+article h2{font-size:17px; font-weight:700; color:var(--heading); letter-spacing:-.01em; margin:48px 0 12px}
 article h2:first-child{margin-top:0}
-article h3{font-size:15px; font-weight:600; margin:32px 0 8px}
+article h3{font-size:15px; font-weight:700; color:var(--heading); margin:32px 0 8px}
 article a{color:var(--accent); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
 article a:hover{text-decoration-color:currentColor}
 article ul{padding-left:20px; list-style:disc}
@@ -166,23 +171,23 @@ article > ul:last-child li{padding-left:24px; text-indent:-24px; margin-bottom:1
 article > ul:last-child a{word-break:break-all}
 
 /* Embedded video with a one-line caption. */
-.video{display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:8px; background:var(--chip); margin:8px 0 8px}
-.photo{display:block; width:100%; height:auto; border-radius:8px; background:var(--chip); margin:8px 0 8px}
+.video{display:block; width:100%; aspect-ratio:16/9; border:0; background:var(--chip); margin:8px 0 8px}
+.photo{display:block; width:100%; height:auto; background:var(--chip); margin:8px 0 8px}
 article .caption{font-size:13px; color:var(--faint); margin-bottom:20px}
 
 /* ---------- home ---------- */
 
-.avatar{width:80px; height:80px; border-radius:12px; object-fit:cover; display:block; margin-bottom:24px}
+.avatar{width:80px; height:80px; object-fit:cover; display:block; margin-bottom:24px}
 .home h1{font-size:20px}
 
 .cta h2{font-size:15px; margin-bottom:4px}
 .cta p{color:var(--muted)}
 .cta-row{display:flex; gap:8px; margin:20px 0 0; flex-wrap:wrap}
 .btn{
-  display:inline-block; font-size:14px; font-weight:500;
-  padding:9px 16px; border-radius:6px; background:var(--accent); color:var(--btn-text);
+  display:inline-block; font-size:14px; font-weight:700;
+  padding:9px 16px; background:var(--accent); color:var(--btn-text);
 }
-.btn.ghost{background:var(--chip); color:var(--text)}
+.btn.ghost{background:var(--chip); color:var(--heading)}
 .btn:hover{opacity:.88}
 
 /* ---------- footer ---------- */
