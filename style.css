@@ -10,7 +10,7 @@
   --heading:#000000;     /* UTS black */
   --text:#323232;        /* UTS dark grey */
   --muted:#595959;
-  --faint:#707070;       /* passes 4.5:1 on white */
+  --faint:#707070;       /* list markers only */
   --line:#c8c8c8;        /* UTS rule grey */
   --chip:#ebebeb;        /* UTS light grey */
   --chip-hover:#dcdcdc;
@@ -20,6 +20,14 @@
 
   --font-sans:Arial,Helvetica,sans-serif;
   --col:620px;
+
+  /* The whole type scale. Every size on the site is one of these. */
+  --fs-title:24px;       /* page title */
+  --fs-section:18px;     /* section heading */
+  --fs-body:16px;        /* text to read, and item titles */
+  --fs-small:14px;       /* supporting text: descriptions, authors, dates, buttons */
+  --fs-label:12px;       /* small capitals and tags */
+  --gap-section:56px;
 }
 
 @media (prefers-color-scheme:dark){
@@ -44,8 +52,8 @@ html{
 
 body{
   font-family:var(--font-sans);
-  font-size:15px;
-  line-height:1.6;
+  font-size:var(--fs-body);
+  line-height:1.65;
   color:var(--text);
   background:var(--bg);
   -webkit-font-smoothing:antialiased;
@@ -66,7 +74,7 @@ ul{list-style:none}
 
 .mark{width:30px; height:30px; display:block}
 
-.top nav{display:flex; gap:24px; font-size:14px; color:var(--muted); flex-wrap:wrap; justify-content:flex-end}
+.top nav{display:flex; gap:24px; font-size:var(--fs-small); color:var(--muted); flex-wrap:wrap; justify-content:flex-end}
 .top nav a:hover, .top nav a[aria-current]{color:var(--accent)}
 
 /* ---------- column ---------- */
@@ -75,89 +83,98 @@ ul{list-style:none}
 
 /* ---------- page header ---------- */
 
-.back{font-size:14px; color:var(--muted); display:inline-block; margin-bottom:32px}
+.back{font-size:var(--fs-small); color:var(--muted); display:inline-block; margin-bottom:20px}
 .back:hover{color:var(--accent)}
 
-h1{font-size:24px; font-weight:700; letter-spacing:-.01em; line-height:1.35; margin-bottom:12px; color:var(--heading)}
-.page-meta{font-size:13px; color:var(--faint); margin-bottom:40px}
+h1, h2, h3{font-weight:700; line-height:1.35; color:var(--heading)}
+h1{font-size:var(--fs-title); letter-spacing:-.01em; margin-bottom:12px; text-wrap:balance}
+h2{font-size:var(--fs-section); letter-spacing:-.01em; margin-bottom:16px}
+h3{font-size:var(--fs-body)}
+.page-meta{font-size:var(--fs-small); color:var(--muted)}
 .intro{color:var(--muted)}
 
 /* ---------- sections ---------- */
 
-.section{margin-top:72px}
-.section h2{font-size:17px; font-weight:700; letter-spacing:-.01em; margin-bottom:20px; color:var(--heading)}
-.section > p{margin-bottom:16px}
+.section, main article{margin-top:var(--gap-section)}
+.section > p{margin-bottom:20px}
 .section > ul:not([class]){list-style:disc; padding-left:20px}
-.section > ul:not([class]) li{margin-bottom:8px}
-.section > ul:not([class]) a, .section > p a:not([class]){color:var(--accent)}
+.section > ul:not([class]) li{margin-bottom:8px; padding-left:4px}
 
 /* Section labels as on the UTS slides: small, bold, uppercase, tracked, UTS Blue. */
-.label, .section h2.label{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); margin-bottom:20px}
+.label{font-size:var(--fs-label); font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent)}
 
 /* ---------- links ---------- */
 
-.view-more, .more{display:inline-block; margin-top:22px; font-size:14px; font-weight:700; color:var(--accent)}
+/* A link inside text is blue with a grey underline, on every page. */
+article a, .intro a, .card p a, .entry-summary a, .section > p a:not([class]), .section > ul:not([class]) a{
+  color:var(--accent); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px;
+}
+article a:hover, .intro a:hover, .card p a:hover, .entry-summary a:hover, .section > p a:not([class]):hover, .section > ul:not([class]) a:hover{text-decoration-color:currentColor}
+
+.view-more, .more{display:inline-block; margin-top:24px; font-size:var(--fs-small); font-weight:700; color:var(--accent)}
 .view-more:hover, .more:hover{text-decoration:underline; text-underline-offset:3px}
 
 /* ---------- chips: profiles and topic jump links ---------- */
 
 .chips, .topic-nav{display:flex; gap:8px; flex-wrap:wrap; margin-top:20px}
-.chips a, .topic-nav a{font-size:13px; color:var(--muted); background:var(--chip); padding:5px 10px}
+.chips a, .topic-nav a{font-size:var(--fs-small); color:var(--muted); background:var(--chip); padding:5px 10px}
 .chips a:hover, .topic-nav a:hover{color:var(--accent); background:var(--chip-hover)}
+.topic-nav a{text-decoration:none}
+.topic-nav .label{flex-basis:100%}
+.page-header .intro + .intro{margin-top:12px}
+/* The row under a page title that links the pages of one menu group. */
+.group-nav{margin:0 0 20px}
+.group-nav a[aria-current], .group-nav a[aria-current]:hover{color:var(--btn-text); background:var(--accent)}
 
 /* ---------- title + description lists (cards, briefs, talks) ---------- */
 
 .card-grid{display:block}
-.card + .card{margin-top:22px}
-.card h3{font-size:15px; font-weight:700; color:var(--heading)}
-.card p{color:var(--muted); font-size:14px; margin-top:2px}
-.card p a{color:var(--accent)}
-.card p a:hover{text-decoration:underline; text-underline-offset:3px}
+.card + .card{margin-top:24px}
+.card p{color:var(--muted); font-size:var(--fs-small); margin-top:4px}
 
-.entry-list-detailed .entry + .entry{margin-top:22px}
-.entry-title{font-weight:700; color:var(--heading)}
-.entry-summary{color:var(--muted); font-size:14px; margin-top:2px}
+.entry-list-detailed .entry + .entry{margin-top:24px}
+.entry-title{font-weight:700; line-height:1.35; color:var(--heading)}
+.entry-summary{color:var(--muted); font-size:var(--fs-small); margin-top:4px}
 .entry-summary + .entry-summary{margin-top:0}
-.entry-list .entry-summary a{font-weight:400; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
-.entry-list .entry-summary a:hover{color:var(--accent); text-decoration-color:currentColor}
 
 .card h3 a::after, .entry-title a::after{content:" \2192"}
 .card h3 a:hover, .entry-title a:hover{color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+
+/* Linked titles look the same in every list: bold, heading colour, arrow. */
+.entry-list-detailed .entry-title a{color:inherit}
+.entry-list-detailed .entry-title a:hover{color:var(--accent)}
 
 /* ---------- dated rows (home, updates) ---------- */
 
 .entry-list:not(.entry-list-detailed) li{
   display:flex; gap:16px; justify-content:space-between;
-  padding:10px 0; border-bottom:1px solid var(--line); font-size:14px;
+  padding:10px 0; border-bottom:1px solid var(--line); font-size:var(--fs-small);
 }
 .entry-list:not(.entry-list-detailed) li:first-child{border-top:1px solid var(--line)}
 /* Arial has no medium weight, so linked rows are marked by UTS Blue rather than bold. */
 .entry-list a{color:var(--accent)}
 .entry-list:not(.entry-list-detailed) a:hover{color:var(--accent); text-decoration:underline; text-underline-offset:3px}
-.entry-date{color:var(--faint); font-variant-numeric:tabular-nums; white-space:nowrap}
+.entry-date{color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
 /* Each dated row reads as a single line; the wording is kept short enough to
    fit the column, and anything longer is clipped rather than wrapped. */
 .entry-list:not(.entry-list-detailed) li > span:first-child{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 
 /* ---------- publications ---------- */
 
-.publication + .publication{margin-top:22px}
-.publication-title{font-weight:700; color:var(--heading)}
+.publication + .publication{margin-top:24px}
+.publication-title{font-weight:700; line-height:1.35; color:var(--heading)}
 .publication-title a:hover{color:var(--accent); text-decoration:underline; text-underline-offset:3px}
-.publication-authors{color:var(--muted); font-size:14px; margin-top:2px}
-.publication-journal{color:var(--faint); font-size:13px}
+.publication-authors, .publication-journal{color:var(--muted); font-size:var(--fs-small)}
+.publication-authors{margin-top:4px}
 
-.tag{font-size:11px; color:var(--muted); background:var(--chip); padding:1px 6px; margin-left:6px; white-space:nowrap}
+.tag{font-size:var(--fs-label); font-weight:400; color:var(--muted); background:var(--chip); padding:1px 6px; margin-left:6px; white-space:nowrap}
 
 /* ---------- article prose (briefs, Now pages) ---------- */
 
-article{font-size:16px; line-height:1.75}
 article p, article ul, article ol, article blockquote{margin-bottom:20px}
-article h2{font-size:17px; font-weight:700; color:var(--heading); letter-spacing:-.01em; margin:48px 0 12px}
+article h2{margin-top:var(--gap-section)}
 article h2:first-child{margin-top:0}
-article h3{font-size:15px; font-weight:700; color:var(--heading); margin:32px 0 8px}
-article a{color:var(--accent); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
-article a:hover{text-decoration-color:currentColor}
+article h3{margin:32px 0 8px}
 article ul{padding-left:20px; list-style:disc}
 article ol{padding-left:20px; list-style:decimal}
 article li{margin-bottom:8px; padding-left:4px}
@@ -166,25 +183,22 @@ article blockquote{border-left:2px solid var(--accent-soft); padding:2px 0 2px 2
 article blockquote p:last-child{margin-bottom:0}
 
 /* The closing reference list on a brief. */
-article > ul:last-child{list-style:none; padding-left:0; font-size:13.5px; line-height:1.6; color:var(--muted)}
+article > ul:last-child{list-style:none; padding-left:0; font-size:var(--fs-small); color:var(--muted)}
 article > ul:last-child li{padding-left:24px; text-indent:-24px; margin-bottom:12px}
 article > ul:last-child a{word-break:break-all}
 
 /* Embedded video with a one-line caption. */
 .video{display:block; width:100%; aspect-ratio:16/9; border:0; background:var(--chip); margin:8px 0 8px}
 .photo{display:block; width:100%; height:auto; background:var(--chip); margin:8px 0 8px}
-article .caption{font-size:13px; color:var(--faint); margin-bottom:20px}
+article .caption{font-size:var(--fs-small); color:var(--muted); margin-bottom:20px}
 
 /* ---------- home ---------- */
 
 .avatar{width:80px; height:80px; object-fit:cover; display:block; margin-bottom:24px}
-.home h1{font-size:20px}
 
-.cta h2{font-size:15px; margin-bottom:4px}
-.cta p{color:var(--muted)}
 .cta-row{display:flex; gap:8px; margin:20px 0 0; flex-wrap:wrap}
 .btn{
-  display:inline-block; font-size:14px; font-weight:700;
+  display:inline-block; font-size:var(--fs-small); font-weight:700;
   padding:9px 16px; background:var(--accent); color:var(--btn-text);
 }
 .btn.ghost{background:var(--chip); color:var(--heading)}
@@ -192,16 +206,17 @@ article .caption{font-size:13px; color:var(--faint); margin-bottom:20px}
 
 /* ---------- footer ---------- */
 
-footer{margin-top:88px; padding-top:24px; border-top:1px solid var(--line); font-size:13px; color:var(--faint)}
+footer{margin-top:88px; padding-top:24px; border-top:1px solid var(--line); font-size:var(--fs-small); color:var(--muted)}
 footer a:hover{color:var(--accent)}
 
 /* ---------- responsive ---------- */
 
 @media (max-width:560px){
   .main-content{padding-top:32px}
-  /* Five menu items and the mark on one row down to a 320px phone. */
+  /* Four menu items and the mark on one row on a 375px phone. */
   .top{padding:20px 16px}
   .mark{width:26px; height:26px}
+  /* The one exception to the type scale: 14px would not fit a 360px phone. */
   .top nav{gap:12px; font-size:13px; flex-wrap:nowrap}
   .main-content{padding-left:16px; padding-right:16px}
   .entry-list:not(.entry-list-detailed) li{flex-direction:column; gap:0}
